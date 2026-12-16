@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>.screen:not(.active){display:none!important}.screen.active{display:flex!important}
+/* Refined hand-drawn Christmas tree, matching the supplied illustration */
+.tree-wrap{width:min(48vw,520px);height:min(78vh,700px);min-height:430px;right:5%;bottom:7%;align-items:flex-end;justify-content:center}
+.illustrated-tree{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(2px 4px 0 rgba(73,55,46,.10))}
+.tree-shape{fill:#789b7e;stroke:#49372e;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.tree-star{fill:#f4c950;stroke:#49372e;stroke-width:5;stroke-linejoin:round}
+.star-rays{animation:rayGlow 2.2s ease-in-out infinite alternate;transform-origin:210px 55px}
+@keyframes rayGlow{to{opacity:.55;transform:scale(1.05)}}
+.garland-lines{filter:drop-shadow(0 1px 0 rgba(73,55,46,.15))}
+.ornaments circle{filter:drop-shadow(1px 1px 0 rgba(73,55,46,.18))}
+.gift-tree{width:min(52vw,480px);height:min(68vh,560px);min-height:380px;right:50%;bottom:16%;transform:translateX(50%)}
+.hero-tree{right:5%;bottom:7%}
+@media(max-width:760px){
+ .tree-wrap{width:82vw;height:48vh;min-height:300px;right:50%;bottom:8%;transform:translateX(50%)}
+ .gift-tree{width:86vw;height:45vh;min-height:290px;right:50%;bottom:18%;transform:translateX(50%)}
+}
+
+</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7e9" />
+  <title>Merry Christmas x Happy 82nd Monthsarry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box}
+:root{--cream:#fff7e9;--cream2:#f8ecd5;--ink:#49372e;--rose:#c95670;--rose-dark:#9f4058;--green:#71977b;--green-dark:#426b55;--gold:#f3c95f;--line:#d8c7a7}
+html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+body{overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.ambient{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 18% 18%,#fffdf7 0,transparent 30%),radial-gradient(circle at 80% 75%,#f9eddb 0,transparent 34%);z-index:0}
+main{position:relative;z-index:1;min-height:100vh}
+.screen{display:none;position:relative;min-height:calc(100vh - 35px);overflow:hidden;padding:40px 22px 58px}
+.screen.active{display:flex;animation:screenIn .8s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero-screen{align-items:center;justify-content:center;min-height:calc(100vh - 35px)}
+.hero-copy{position:absolute;z-index:3;left:max(7vw,30px);top:23%;max-width:570px}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9b8c7a;font-weight:700;margin:0 0 18px}
+h1,h2,.memory-caption p,.finale-card h2{font-family:"Playfair Display",serif}
+h1{font-size:clamp(2.6rem,6vw,5.8rem);line-height:.98;letter-spacing:-.045em;color:#b44f66;margin:0;max-width:700px}
+h1 span{font-family:"DM Sans",sans-serif;font-size:.5em;color:#d5ad65;vertical-align:middle}
+h1 em{font-weight:500}
+.intro{font-family:"Playfair Display",serif;font-style:italic;color:#241504;font-size:17px;line-height:1.65;max-width:390px;margin:24px 0 26px}
+.intro2{font-family:"Playfair Display",serif;font-style:italic;color:#241504;font-size:17px;line-height:1.65;max-width:390px;margin:24px 0 26px}
+.primary-btn,.secondary-btn{border:2px solid var(--ink);border-radius:999px;padding:13px 25px;background:var(--rose);color:white;font-family:"Playfair Display",serif;font-size:16px;font-weight:700;box-shadow:0 4px 0 var(--ink);transition:transform .2s,box-shadow .2s,background .2s}
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--ink);background:#d4677e}
+.primary-btn:active,.secondary-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.primary-btn span{margin-left:8px;color:#ffe6e9}
+.primary-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--ink)}
+.tree-wrap{position:absolute;right:8%;bottom:8%;width:min(48vw,510px);height:min(76vh,690px);min-height:440px;display:flex;align-items:flex-end;justify-content:center}
+.hero-tree{right:5%;bottom:7%}
+.tree{position:relative;width:100%;height:82%;filter:drop-shadow(2px 4px 0 rgba(73,55,46,.12))}
+.tree-tier{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:clamp(95px,16vw,205px) solid transparent;border-right:clamp(95px,16vw,205px) solid transparent;border-bottom:clamp(150px,24vw,290px) solid var(--green);filter:drop-shadow(0 0 0 #49372e)}
+.tree-tier:after{content:"";position:absolute;left:calc(clamp(95px,16vw,205px)*-1);top:0;width:0;height:0;border-left:clamp(95px,16vw,205px) solid transparent;border-right:clamp(95px,16vw,205px) solid transparent;border-bottom:clamp(150px,24vw,290px) solid transparent;outline:2px solid var(--ink)}
+.tier-one{top:0;z-index:4;border-bottom-color:#7fa789;transform:translateX(-50%) scale(.55)}
+.tier-two{top:17%;z-index:3;transform:translateX(-50%) scale(.75)}
+.tier-three{top:36%;z-index:2;transform:translateX(-50%) scale(.92)}
+.tier-four{top:55%;z-index:1;transform:translateX(-50%) scale(1.1)}
+.star{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);font-size:clamp(58px,8vw,92px);line-height:1;color:#f5ca58;-webkit-text-stroke:3px var(--ink);filter:drop-shadow(0 0 13px #f7d77a);animation:twinkle 2s ease-in-out infinite alternate}
+@keyframes twinkle{to{filter:drop-shadow(0 0 25px #f6d77d);transform:translateX(-50%) scale(1.08)}}
+.tree-lights{position:absolute;z-index:5;inset:14% 17% 6%;background:repeating-linear-gradient(170deg,transparent 0 48px,rgba(247,222,151,.9) 49px 53px,transparent 54px 85px);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tree-lights:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 40% 15%,#d65d78 0 7px,transparent 8px),radial-gradient(circle at 60% 22%,#f4c95f 0 8px,transparent 9px),radial-gradient(circle at 28% 40%,#f0b4c0 0 8px,transparent 9px),radial-gradient(circle at 70% 48%,#d65d78 0 8px,transparent 9px),radial-gradient(circle at 42% 65%,#f4c95f 0 9px,transparent 10px),radial-gradient(circle at 78% 76%,#f0b4c0 0 8px,transparent 9px),radial-gradient(circle at 23% 84%,#d65d78 0 8px,transparent 9px)}
+.trunk{position:absolute;bottom:0;left:50%;width:50px;height:68px;background:#9c6449;border:3px solid var(--ink);transform:translateX(-50%);z-index:0}
+.tree-base{position:absolute;bottom:0;width:100%;height:9px;background:#e8d8b9;border-radius:50%}
+.ground{position:absolute;bottom:-5px;left:-5%;width:110%;height:18%;border-top:2px solid #d7c7a9;background:repeating-linear-gradient(0deg,transparent 0 38px,rgba(210,194,164,.35) 39px 40px);border-radius:50% 50% 0 0}
+.top-decor{position:absolute;top:5%;left:2%;right:2%;height:130px;z-index:2}
+.window{position:absolute;left:0;top:0;width:125px;height:120px;border:5px solid #b7a27f;background:#dceaf0;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;box-shadow:0 5px 0 #e5d6b7}
+.window i{border:2px solid #b7a27f;background:linear-gradient(#dbeaf1 70%,white 70%)}
+.garland{position:absolute;left:17%;right:17%;top:22px;height:60px;border-top:3px solid var(--ink);border-radius:0 0 50% 50%}
+.stocking{position:absolute;top:-8px;font-size:40px;border:2px solid var(--ink);padding:8px 12px;border-radius:5px 5px 18px 5px;box-shadow:0 3px 0 var(--ink)}
+.stocking.red{left:0;background:#d96b7e;color:#ffe4dc}.stocking.green{right:0;background:#83a88c;color:#e9f1df}
+.wreath{position:absolute;right:0;top:10px;font-size:65px;color:#7ca58a;text-shadow:2px 2px #c65c72}
+.tiny-note{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-family:"Playfair Display",serif;font-style:italic;color:#9b8b76;font-size:13px;z-index:3;white-space:nowrap}
+.gifts-screen{flex-direction:column;align-items:center;padding-top:42px}
+.scene-heading{text-align:center;z-index:4}
+.scene-heading h2{font-size:clamp(28px,4vw,43px);color:#a94c63;margin:0 0 7px}
+.scene-heading>p:last-child{color:#8c7d6b;font-family:"Playfair Display",serif;font-style:italic;margin:0}
+.gift-tree{width:min(55vw,480px);height:550px;bottom:11%;right:50%;transform:translateX(50%);opacity:.98}
+.gift-tree .tree{height:82%}
+.scene-decor{position:absolute;top:10%;left:7%;right:7%;height:80px}
+.side-sock{position:absolute;font-size:32px;padding:10px;background:#d66b80;border:2px solid var(--ink);border-radius:4px 4px 15px 4px}.side-sock.right{right:0;background:#83a88c}
+.small-wreath{right:8%;top:-55px;font-size:45px}
+.gift-area{position:absolute;z-index:8;bottom:13%;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;justify-content:center;gap:clamp(7px,2vw,22px);width:min(94%,720px);flex-wrap:wrap}
+.gift{position:relative;width:clamp(66px,10vw,112px);height:clamp(72px,10vw,108px);border:2px solid var(--ink);border-radius:3px;background:repeating-linear-gradient(90deg,#fff1c7 0 10px,#f2d78a 10px 17px);box-shadow:0 4px 0 #b9a58a;transition:transform .25s;cursor:pointer}
+.gift:nth-child(2n){background:repeating-linear-gradient(90deg,#f6d9e0 0 10px,#e99aaf 10px 17px);height:clamp(62px,8vw,90px)}
+.gift:nth-child(3n){background:repeating-linear-gradient(90deg,#d5e8d9 0 10px,#9dc3a8 10px 17px)}
+.gift:before{content:"";position:absolute;left:45%;top:-2px;bottom:-2px;width:11px;background:#d45e7b;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
+.gift:after{content:"";position:absolute;left:50%;top:42%;width:36px;height:18px;border:3px solid #c95670;border-radius:50%;transform:translate(-50%,-50%);box-shadow:-13px 0 0 -4px #e68ba0,13px 0 0 -4px #e68ba0}
+.gift.selected{transform:translateY(-17px) rotate(-3deg);outline:3px dashed #d66b80;outline-offset:6px}
+.gift.opened{opacity:.45;filter:grayscale(.5)}
+.gift-actions{position:absolute;bottom:5%;z-index:10;text-align:center}
+.gift-hint{font-family:"Playfair Display",serif;font-style:italic;color:#8c7d6b;margin:0 0 5px}
+.text-btn{border:0;background:transparent;color:#9f5262;font-weight:700;padding:10px 12px}
+.back-home{position:absolute;bottom:4%;left:3%;z-index:10}
+.memory-screen{flex-direction:column;align-items:center;justify-content:center;padding-top:70px}
+.memory-back{position:absolute;top:22px;left:25px}
+.memory-topline{width:min(850px,95%);display:flex;justify-content:space-between;font-size:10px;letter-spacing:.22em;color:#9b8c7a;font-weight:700;margin-bottom:22px}
+.memory-content{width:min(850px,95%);display:grid;grid-template-columns:minmax(250px,1fr) minmax(260px,1fr);gap:clamp(25px,5vw,65px);align-items:center}
+.memory-photo-frame{position:relative;min-height:360px;aspect-ratio:4/5;background:#e9d8b8;border:8px solid #fffdf7;box-shadow:0 8px 25px #6e514322,0 0 0 1px #594638;transform:rotate(-2deg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.memory-photo-frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo-placeholder{display:flex;flex-direction:column;align-items:center;gap:12px;color:#8a7563;text-align:center;padding:25px}
+.placeholder-heart{font-size:54px;color:#c95670}
+.photo-placeholder strong{font-family:"Playfair Display",serif;font-size:22px}
+.photo-placeholder small{font-size:12px}
+.tape{position:absolute;top:-13px;width:70px;height:23px;background:#f0d98fbb;transform:rotate(-12deg);z-index:2}
+.tape-left{left:15px}.tape-right{right:15px;transform:rotate(12deg)}
+.memory-caption{background:#fffdf7;border:1px solid #ddcfb8;padding:clamp(25px,4vw,42px);box-shadow:0 8px 22px #6e514315;position:relative}
+.caption-label{font-size:9px;letter-spacing:.22em;color:#a18e78;font-weight:700}
+.memory-caption p{font-size:clamp(20px,2.4vw,27px);line-height:1.55;color:#55443a;margin:20px 0 24px}
+.signature{display:block;text-align:right;font-family:"Playfair Display",serif;font-style:italic;color:#b64e67;font-size:18px}
+.memory-controls{display:flex;justify-content:center;gap:18px;margin-top:36px}
+.secondary-btn{background:#fffdf7;color:#675447}
+.finale-screen{align-items:center;justify-content:center}
+.finale-card{max-width:620px;text-align:center;background:#fffdf7;border:1px solid #dfd0b8;padding:clamp(30px,6vw,65px);box-shadow:0 15px 45px #745d3b18;position:relative}
+.finale-icon{font-size:46px;color:#c95670;margin-bottom:14px}
+.finale-card h2{font-size:clamp(36px,6vw,60px);color:#a94c63;line-height:1.1;margin:0 0 20px}
+.finale-card h2 em{font-weight:500}
+.finale-card>p:not(.eyebrow){font-family:"Playfair Display",serif;font-size:18px;line-height:1.8;color:#766656}
+.finale-sign{font-family:"Playfair Display",serif;font-style:italic;color:#b64e67;margin:25px 0}
+.finale-sparkles{position:absolute;bottom:9%;color:#d9b65d;letter-spacing:15px;font-size:25px}
+.site-footer{position:relative;z-index:2;text-align:center;padding:10px 10px 16px;color:#a3917b;font-family:"Playfair Display",serif;font-style:italic;font-size:12px}
+.site-footer span{color:#c95670}
+.snow-layer,.floating-hearts{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.snowflake{position:absolute;top:-15px;color:#fff;opacity:.8;text-shadow:0 0 4px #d7c9b4;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px) rotate(360deg)}}
+.heart-float{position:absolute;bottom:-30px;color:#d77b8c;opacity:.5;animation:heartRise linear infinite}
+@keyframes heartRise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:760px){
+ .screen{min-height:calc(100svh - 35px);padding:30px 18px 55px}
+ .hero-screen{align-items:flex-start;justify-content:flex-start}
+ .hero-copy{left:8%;right:8%;top:14%;text-align:center}
+ h1{font-size:clamp(2.55rem,10vw,4.1rem)}
+ .intro{font-size:15px;margin:18px auto 20px}
+ .intro2{font-size:15px;margin:18px auto 20px}
+ .hero-tree{width:78vw;height:48vh;min-height:300px;right:50%;transform:translateX(50%);bottom:9%}
+ .hero-tree .tree-tier{border-left-width:clamp(90px,23vw,150px);border-right-width:clamp(90px,23vw,150px);border-bottom-width:clamp(130px,34vw,210px)}
+ .hero-tree .tree-tier:after{border-left-width:clamp(90px,23vw,150px);border-right-width:clamp(90px,23vw,150px);border-bottom-width:clamp(130px,34vw,210px)}
+ .top-decor{top:2%;height:80px}.window{width:72px;height:70px;border-width:3px;padding:3px;gap:3px}.garland{left:18%;right:18%;top:15px}.stocking{font-size:22px;padding:5px 8px}.wreath{font-size:38px}
+ .tiny-note{bottom:12px}
+ .gift-tree{width:86vw;height:48vh;min-height:310px;bottom:18%}
+ .gift-tree .tree-tier{border-left-width:clamp(95px,25vw,160px);border-right-width:clamp(95px,25vw,160px);border-bottom-width:clamp(135px,35vw,220px)}
+ .gift-tree .tree-tier:after{border-left-width:clamp(95px,25vw,160px);border-right-width:clamp(95px,25vw,160px);border-bottom-width:clamp(135px,35vw,220px)}
+ .gift-area{bottom:15%;gap:9px}
+ .gift{width:clamp(58px,17vw,85px);height:clamp(65px,18vw,92px)}
+ .gift:nth-child(2n){height:clamp(56px,15vw,78px)}
+ .gift-actions{bottom:5%}
+ .scene-heading{padding-top:10px}
+ .scene-heading h2{font-size:29px}
+ .scene-decor{top:16%;left:5%;right:5%}
+ .side-sock{font-size:22px;padding:6px}.small-wreath{font-size:35px}
+ .memory-screen{justify-content:flex-start;padding-top:75px}
+ .memory-content{grid-template-columns:1fr;gap:25px;max-width:440px}
+ .memory-photo-frame{min-height:0;height:min(48vh,440px);aspect-ratio:4/5;width:min(75vw,360px);margin:0 auto}
+ .memory-caption{padding:24px}
+ .memory-caption p{font-size:21px;margin:14px 0 18px}
+ .memory-controls{margin-top:24px}
+ .memory-topline{font-size:8px}
+ .finale-card{margin:30px 5px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="snow-layer" aria-hidden="true" id="snow"></div>
+  <div class="floating-hearts" aria-hidden="true" id="hearts"></div>
+
+  <main>
+    <section class="screen hero-screen active" id="hero">
+      <div class="top-decor">
+        <div class="window"><i></i><i></i><i></i><i></i></div>
+        <div class="garland"><span class="stocking red">♡</span><span class="stocking green">♡</span></div>
+        <div class="wreath">❀</div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">A little Christmas surprise</p>
+        <h1>Merry Christmas <span>×</span><br><em>Happy 82nd Monthsarry</em></h1>
+        <p class="intro2">My little gifts for you! It’s my way of thanking you for everything you’ve done for me over the past few days, botch! </p>
+         <p class="intro">For all the little moments, the big memories, and every Christmas still waiting for us. Hope you like it hehe</p>
+        <button class="primary-btn" id="startBtn">Start opening gifts <span>♥</span></button>
+      </div>
+      <div class="tree-wrap hero-tree" aria-label="Illustrated Christmas tree">
+        <svg class="illustrated-tree" viewBox="0 0 500 300" role="img" aria-label="Hand-drawn Christmas tree with colorful lights">
+  <g class="star-rays" stroke="#f1cb69" stroke-width="5" stroke-linecap="round">
+    <path d="M210 12v-12 M165 28l-13-13 M255 28l13-13 M145 63l-17-5 M275 63l17-5 M180 3l-5-16 M240 3l5-16"/>
+  </g>
+  <path class="tree-star" d="M210 18 L226 54 L265 58 L236 84 L244 122 L210 102 L176 122 L184 84 L155 58 L194 54 Z"/>
+  <path class="tree-shape" d="M210 105
+    L187 153 L201 148 L164 198 L184 191 L143 251 L166 244
+    L119 309 L151 299 L91 371 L137 357 L62 431
+    L103 420 L79 452 L341 452 L317 420 L358 431
+    L283 357 L329 371 L269 299 L301 309 L254 244
+    L277 251 L236 191 L256 198 L219 148 L233 153 Z"/>
+  <g class="garland-lines" fill="none" stroke="#f1d58d" stroke-width="5" stroke-linecap="round">
+    <path d="M166 190 Q210 218 254 190"/>
+    <path d="M139 267 Q210 300 281 267"/>
+    <path d="M111 342 Q210 381 309 342"/>
+    <path d="M83 416 Q210 454 337 416"/>
+  </g>
+  <g class="ornaments" stroke="#49372e" stroke-width="3">
+    <path d="M176 174v12 M244 174v12 M147 249v12 M210 259v12 M270 249v12 M116 325v12 M176 337v12 M242 337v12 M300 325v12 M92 398v12 M151 411v12 M210 416v12 M270 411v12 M328 398v12" fill="none" stroke-linecap="round"/>
+    <circle cx="176" cy="188" r="9" fill="#d96b82"/><circle cx="244" cy="188" r="9" fill="#e9aebd"/>
+    <circle cx="147" cy="263" r="10" fill="#e9aebd"/><circle cx="210" cy="273" r="10" fill="#f2c64f"/><circle cx="270" cy="263" r="10" fill="#d96b82"/>
+    <circle cx="116" cy="339" r="10" fill="#f2c64f"/><circle cx="176" cy="351" r="10" fill="#d96b82"/><circle cx="242" cy="351" r="10" fill="#e9aebd"/><circle cx="300" cy="339" r="10" fill="#f2c64f"/>
+    <circle cx="92" cy="412" r="10" fill="#d96b82"/><circle cx="151" cy="425" r="10" fill="#e9aebd"/><circle cx="210" cy="430" r="10" fill="#f2c64f"/><circle cx="270" cy="425" r="10" fill="#d96b82"/><circle cx="328" cy="412" r="10" fill="#e9aebd"/>
+  </g>
+  <g fill="#f4e7c7" stroke="#7a987d" stroke-width="2">
+    <circle cx="195" cy="197" r="4"/><circle cx="225" cy="197" r="4"/>
+    <circle cx="165" cy="278" r="4"/><circle cx="255" cy="278" r="4"/>
+    <circle cx="145" cy="357" r="4"/><circle cx="210" cy="365" r="4"/><circle cx="275" cy="357" r="4"/>
+    <circle cx="120" cy="430" r="4"/><circle cx="180" cy="442" r="4"/><circle cx="240" cy="442" r="4"/><circle cx="300" cy="430" r="4"/>
+  </g>
+  <path d="M190 452v55h40v-55" fill="#a36b4d" stroke="#49372e" stroke-width="4"/>
+</svg>
+      </div>
+      <div class="ground"></div>
+      <p class="tiny-note">made with love, just for you</p>
+    </section>
+
+    <section class="screen gifts-screen" id="gifts">
+      <header class="scene-heading">
+        <p class="eyebrow">A little something for you</p>
+        <h2>Pick a gift under the tree</h2>
+        <p>Every present holds a little piece of us.</p>
+      </header>
+      <div class="scene-decor">
+        <span class="side-sock left">♡</span><span class="side-sock right">♡</span>
+        <span class="wreath small-wreath">❀</span>
+      </div>
+      <div class="tree-wrap gift-tree" aria-hidden="true">
+        <svg class="illustrated-tree" viewBox="0 0 420 550" role="img" aria-label="Hand-drawn Christmas tree with colorful lights">
+  <g class="star-rays" stroke="#f1cb69" stroke-width="5" stroke-linecap="round">
+    <path d="M210 12v-12 M165 28l-13-13 M255 28l13-13 M145 63l-17-5 M275 63l17-5 M180 3l-5-16 M240 3l5-16"/>
+  </g>
+  <path class="tree-star" d="M210 18 L226 54 L265 58 L236 84 L244 122 L210 102 L176 122 L184 84 L155 58 L194 54 Z"/>
+  <path class="tree-shape" d="M210 105
+    L187 153 L201 148 L164 198 L184 191 L143 251 L166 244
+    L119 309 L151 299 L91 371 L137 357 L62 431
+    L103 420 L79 452 L341 452 L317 420 L358 431
+    L283 357 L329 371 L269 299 L301 309 L254 244
+    L277 251 L236 191 L256 198 L219 148 L233 153 Z"/>
+  <g class="garland-lines" fill="none" stroke="#f1d58d" stroke-width="5" stroke-linecap="round">
+    <path d="M166 190 Q210 218 254 190"/>
+    <path d="M139 267 Q210 300 281 267"/>
+    <path d="M111 342 Q210 381 309 342"/>
+    <path d="M83 416 Q210 454 337 416"/>
+  </g>
+  <g class="ornaments" stroke="#49372e" stroke-width="3">
+    <path d="M176 174v12 M244 174v12 M147 249v12 M210 259v12 M270 249v12 M116 325v12 M176 337v12 M242 337v12 M300 325v12 M92 398v12 M151 411v12 M210 416v12 M270 411v12 M328 398v12" fill="none" stroke-linecap="round"/>
+    <circle cx="176" cy="188" r="9" fill="#d96b82"/><circle cx="244" cy="188" r="9" fill="#e9aebd"/>
+    <circle cx="147" cy="263" r="10" fill="#e9aebd"/><circle cx="210" cy="273" r="10" fill="#f2c64f"/><circle cx="270" cy="263" r="10" fill="#d96b82"/>
+    <circle cx="116" cy="339" r="10" fill="#f2c64f"/><circle cx="176" cy="351" r="10" fill="#d96b82"/><circle cx="242" cy="351" r="10" fill="#e9aebd"/><circle cx="300" cy="339" r="10" fill="#f2c64f"/>
+    <circle cx="92" cy="412" r="10" fill="#d96b82"/><circle cx="151" cy="425" r="10" fill="#e9aebd"/><circle cx="210" cy="430" r="10" fill="#f2c64f"/><circle cx="270" cy="425" r="10" fill="#d96b82"/><circle cx="328" cy="412" r="10" fill="#e9aebd"/>
+  </g>
+  <g fill="#f4e7c7" stroke="#7a987d" stroke-width="2">
+    <circle cx="195" cy="197" r="4"/><circle cx="225" cy="197" r="4"/>
+    <circle cx="165" cy="278" r="4"/><circle cx="255" cy="278" r="4"/>
+    <circle cx="145" cy="357" r="4"/><circle cx="210" cy="365" r="4"/><circle cx="275" cy="357" r="4"/>
+    <circle cx="120" cy="430" r="4"/><circle cx="180" cy="442" r="4"/><circle cx="240" cy="442" r="4"/><circle cx="300" cy="430" r="4"/>
+  </g>
+  <path d="M190 452v55h40v-55" fill="#a36b4d" stroke="#49372e" stroke-width="4"/>
+</svg>
+      </div>
+      <div class="gift-area" id="giftArea"></div>
+      <div class="gift-actions">
+        <p class="gift-hint" id="giftHint">Choose any present to unwrap a memory.</p>
+        <button class="primary-btn" id="openGiftBtn" disabled>Open gift <span>♥</span></button>
+      </div>
+      <button class="text-btn back-home" id="backHome">← Back</button>
+    </section>
+
+    <section class="screen memory-screen" id="memory">
+      <button class="text-btn memory-back" id="memoryBack">← Back to the tree</button>
+      <div class="memory-topline"><span>OUR LITTLE TIME CAPSULE</span><span id="memoryCount">MEMORY 01</span></div>
+      <div class="memory-content">
+        <div class="memory-photo-frame" id="memoryFrame">
+          <div class="photo-placeholder" id="photoPlaceholder">
+            <span class="placeholder-heart">♥</span>
+            <strong>A moment worth keeping</strong>
+            <small>Your photo will appear here</small>
+          </div>
+          <img id="memoryPhoto" alt="Our memory" hidden />
+          <span class="tape tape-left"></span><span class="tape tape-right"></span>
+        </div>
+        <div class="memory-caption">
+          <span class="caption-label">A MEMORY WITH YOU</span>
+          <p id="memoryMessage">If I could wrap up a moment, it would be one of the many ordinary days that became special because of you.</p>
+          <span class="signature">RLJN ♡</span>
+        </div>
+      </div>
+      <div class="memory-controls">
+        <button class="secondary-btn" id="prevMemory">Previous</button>
+        <button class="primary-btn" id="nextMemory">Next gift <span>♥</span></button>
+      </div>
+    </section>
+
+    <section class="screen finale-screen" id="finale">
+      <div class="finale-card">
+        <div class="finale-icon">♡</div>
+        <p class="eyebrow">To my favorite person</p>
+        <h2>And still, <em>I'd choose you.</em></h2>
+        <p>Thank you for every laugh, every lesson, every little adventure, and every version of us. Here's to more memories, more Christmases, and more months together.</p>
+        <div class="finale-sign">Merry Christmas & happy 82nd monthsarry ♥</div>
+        <button class="primary-btn" id="againBtn">Visit our memories again</button>
+      </div>
+      <div class="finale-sparkles">✦　♡　✧　♡　✦</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">~RLJN<span>♥</span></footer>
+
+  <script>
+/*
+  Your 7 uploaded photo memories.
+  Add more objects to this array whenever you want more gifts.
+  Put each new photo in the memories folder and use its relative path.
+*/
+window.MEMORIES = [
+  { image: "memories/memory-01.webp", caption: "This gift is a reminder that I will be here to hold your hand through your toughest moments. You can always count on me to support, care for, and protect you, both!" },
+  { image: "memories/memory-02.webp", caption: "For this gift, It reminds how lucky I am. By looking at our old photos, hebby gyud nako ka paig hahaha, but I never felt once judged for how I looked back then. I am so thankful to you and your family especially Tita and Tito for treating me so well and giving me chance to know you better. I miss the sunsets ani na place, hopefull we can visit puhon huaa. " },
+  { image: "memories/memory-03.webp", caption: "This gift is one of our happy moments sa laag, all the places atong na visit was more beautiful when I'm with you" },
+  { image: "memories/memory-04.webp", caption: "This gift is to say I love giving you random kisses hehe" },
+  { image: "memories/memory-05.webp", caption: "This gift is a reminder nga mo bawi ta together ug laag puhonnn adto napud sa layo outside Cebu aw hehehe" },
+  { image: "memories/memory-06.webp", caption: "This gift reminds me how happy I am, even during our random, low-key dates. Kani na time jud wala ta mag-expect nga dugay pa masundan ang laag nyhahah!" },
+  { image: "memories/memory-07.webp", caption: "This is a special gift, prititit moment hehe. Back then, I thought(probably you did too) just like normal two strangers taking a picture then mao ra, but God had other plans. Now we’re together, sailing toward the future, and I’ll cherish every moment we share. Thank you for everthing botch, I love you ♥" }
+];
+
+// Add your own memories in memories.js. One photo = one gift.
+const screens = [...document.querySelectorAll(".screen")];
+const giftArea = document.getElementById("giftArea");
+const openGiftBtn = document.getElementById("openGiftBtn");
+const giftHint = document.getElementById("giftHint");
+let selectedGift = 0;
+let currentMemory = 0;
+let gifts = Array.isArray(window.MEMORIES) ? window.MEMORIES : [];
+
+const sampleMemories = [
+  { image: "", caption: "If I could wrap up a moment, it would be one of the many ordinary days that became special because of you." },
+  { image: "", caption: "A little reminder that my favorite place will always be wherever you are." },
+  { image: "", caption: "Thank you for making even the simplest moments feel like something worth remembering." },
+  { image: "", caption: "Here's to every chapter we've shared, and all the beautiful ones still ahead." }
+];
+if (!gifts.length) gifts = sampleMemories;
+
+function showScreen(id) {
+  screens.forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderGifts() {
+  giftArea.innerHTML = "";
+  gifts.forEach((memory, i) => {
+    const gift = document.createElement("button");
+    gift.className = "gift" + (memory.opened ? " opened" : "") + (i === selectedGift ? " selected" : "");
+    gift.setAttribute("aria-label", `Select gift ${i+1}`);
+    gift.title = `Gift ${i+1}`;
+    gift.addEventListener("click", () => {
+      selectedGift = i;
+      [...giftArea.children].forEach((el, n) => el.classList.toggle("selected", n === i));
+      openGiftBtn.disabled = false;
+      giftHint.textContent = `Gift ${i+1} is waiting for you ♡`;
+    });
+    giftArea.appendChild(gift);
+  });
+  openGiftBtn.disabled = gifts.length === 0;
+  if (gifts.length === 0) giftHint.textContent = "Add your photos in memories.js to create gifts.";
+}
+function showMemory(index) {
+  currentMemory = index;
+  const item = gifts[index];
+  document.getElementById("memoryCount").textContent = `MEMORY ${String(index+1).padStart(2,"0")} / ${String(gifts.length).padStart(2,"0")}`;
+  document.getElementById("memoryMessage").textContent = item.caption || "Another little moment I want to keep forever.";
+  const photo = document.getElementById("memoryPhoto");
+  const placeholder = document.getElementById("photoPlaceholder");
+  if (item.image) {
+    photo.src = item.image;
+    photo.hidden = false;
+    placeholder.hidden = true;
+  } else {
+    photo.hidden = true;
+    photo.removeAttribute("src");
+    placeholder.hidden = false;
+  }
+  document.getElementById("prevMemory").style.visibility = index === 0 ? "hidden" : "visible";
+  document.getElementById("nextMemory").textContent = index === gifts.length - 1 ? "Finish ♥" : "Next gift ♥";
+}
+document.getElementById("startBtn").addEventListener("click", () => { showScreen("gifts"); renderGifts(); });
+document.getElementById("backHome").addEventListener("click", () => showScreen("hero"));
+openGiftBtn.addEventListener("click", () => {
+  if (!gifts.length) return;
+  gifts[selectedGift].opened = true;
+  showMemory(selectedGift);
+  showScreen("memory");
+});
+document.getElementById("memoryBack").addEventListener("click", () => { showScreen("gifts"); renderGifts(); });
+document.getElementById("prevMemory").addEventListener("click", () => { if (currentMemory > 0) showMemory(currentMemory - 1); });
+document.getElementById("nextMemory").addEventListener("click", () => {
+  if (currentMemory < gifts.length - 1) {
+    selectedGift = currentMemory + 1;
+    showMemory(selectedGift);
+  } else showScreen("finale");
+});
+document.getElementById("againBtn").addEventListener("click", () => {
+  selectedGift = 0; gifts.forEach(g => g.opened = false); showScreen("gifts"); renderGifts();
+});
+
+// Gentle snowfall and floating hearts.
+const snow = document.getElementById("snow");
+for (let i=0;i<42;i++) {
+  const flake=document.createElement("span"); flake.className="snowflake";
+  flake.textContent=["•","✦","❄"][i%3];
+  flake.style.left=Math.random()*100+"%";
+  flake.style.animationDuration=(8+Math.random()*12)+"s";
+  flake.style.animationDelay=(-Math.random()*18)+"s";
+  flake.style.fontSize=(7+Math.random()*12)+"px";
+  snow.appendChild(flake);
+}
+const hearts=document.getElementById("hearts");
+for(let i=0;i<9;i++){
+  const h=document.createElement("span");h.className="heart-float";h.textContent="♥";
+  h.style.left=(Math.random()*100)+"%";h.style.animationDuration=(12+Math.random()*12)+"s";
+  h.style.animationDelay=(-Math.random()*20)+"s";h.style.fontSize=(12+Math.random()*16)+"px";
+  hearts.appendChild(h);
+}
+
+</script>
+</body>
+</html>
